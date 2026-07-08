@@ -1,0 +1,225 @@
+.container {
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+}
+
+.modal-content {
+  width: 92%;
+  max-width: 640rpx;
+  background: white;
+  border-radius: 30rpx;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10rpx 40rpx rgba(0, 0, 0, 0.2);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 40rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.date {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.close-btn {
+  width: 56rpx;
+  height: 56rpx;
+  background: #F5F5F5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  color: #666;
+}
+
+.form-container {
+  flex: 1;
+  padding: 30rpx 40rpx;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 35rpx;
+}
+
+.form-row {
+  display: flex;
+  gap: 25rpx;
+}
+
+.half {
+  flex: 1;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+  font-weight: 500;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.input {
+  width: 100%;
+  padding: 24rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  border-color: #00C8A0;
+  background: #FFF;
+}
+
+.venue-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx;
+  background: #F8F8F8; /* Default Gray */
+  border-radius: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.venue-card.active {
+  background: #00C8A0 !important; 
+  border-color: #00C8A0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 200, 160, 0.3);
+}
+
+.venue-card.active .venue-name {
+  color: #FFFFFF ;
+  font-weight: bold;
+}
+
+.venue-card.active .venue-cap {
+  color: rgba(255, 255, 255, 0.9); 
+}
+
+.time-card {
+  padding: 20rpx 25rpx;
+  background: #F8F8F8; 
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #666;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.time-card.active {
+  background: #00C8A0 !important; 
+  color: #FFFFFF !important;
+  border-color: #00C8A0;
+  font-weight: bold;
+}
+
+.checkbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.checkbox {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #DDD;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: white;
+}
+
+.checkbox.checked {
+  background: #00C8A0;
+  border-color: #00C8A0;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 20rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  margin-top: 20rpx;
+  box-sizing: border-box;
+}
+
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  background: #F8F8F8;
+  border-radius: 16rpx;
+}
+
+.footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx 40rpx;
+  border-top: 1rpx solid #F0F0F0;
+}
+
+.cancel-btn, .submit-btn {
+  flex: 1;
+  padding: 28rpx;
+  border-radius: 30rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.cancel-btn {
+  background: #F5F5F5;
+  color: #666;
+}
+
+.submit-btn {
+  background: #00C8A0;
+  color: white;
+}
+
+

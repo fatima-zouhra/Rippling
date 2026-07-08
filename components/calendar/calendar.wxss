@@ -1,0 +1,111 @@
+.calendar-container {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin: 20rpx;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.month-year {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.arrow {
+  font-size: 40rpx;
+  color: #00C8A0;
+  padding: 10rpx 20rpx;
+}
+
+.calendar-weekdays {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.weekday {
+  width: 80rpx;
+  text-align: center;
+  color: #999;
+  font-size: 24rpx;
+}
+
+.calendar-days {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.day {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 5rpx;
+  border-radius: 50%;
+  font-size: 28rpx;
+  position: relative;
+}
+
+.day.other-month {
+  color: #ddd;
+}
+
+.day.today {
+  border: 2rpx solid #00C8A0;
+  color: #00C8A0;
+  font-weight: bold;
+}
+
+.day.selected {
+  background: #00C8A0;
+  color: white;
+}
+
+.day.booked::after {
+  content: '';
+  position: absolute;
+  bottom: 8rpx;
+  width: 8rpx;
+  height: 8rpx;
+  background: #FF6B6B;
+  border-radius: 50%;
+}
+
+.dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  margin-top: 4rpx;
+}
+
+.dot.booked {
+  background: #FF6B6B;
+}
+
+.dot.available {
+  background: #00C8A0;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  margin-top: 30rpx;
+  gap: 40rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  color: #999;
+}

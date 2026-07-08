@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/booking/booking",
+    "pages/announcements/announcements",
+    "pages/profile/profile",
+    "pages/login/login",
+    "pages/notifications/notifications",
+    "pages/mybookings/mybookings",
+    "pages/editprofile/editprofile"    
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "场地预约系统",
+    "navigationBarBackgroundColor": "#1A1A1A",
+    "backgroundColor": "#121212",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#00C8A0",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "场地预约",
+        "iconPath": "icons/calendar.png",
+        "selectedIconPath": "icons/calendar-active.png"
+      },
+      {
+        "pagePath": "pages/announcements/announcements",
+        "text": "新闻简报",
+        "iconPath": "icons/news.png",
+        "selectedIconPath": "icons/news-active.png"
+      },
+       {
+        "pagePath": "pages/notifications/notifications",
+        "text": "消息通知",
+        "iconPath": "icons/notify.png",
+        "selectedIconPath": "icons/notify-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "个人中心",
+        "iconPath": "icons/profile.png",
+        "selectedIconPath": "icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

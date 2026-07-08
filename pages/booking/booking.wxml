@@ -1,0 +1,148 @@
+<view class="container">
+  <view class="modal-content">
+    <view class="header">
+      <view>
+        <text class="date">{{formattedDate}}</text>
+        <text class="subtitle">{{texts.booking_application}}</text>
+      </view>
+      <view class="close-btn" bindtap="closeModal">×</view>
+    </view>
+    
+    <scroll-view scroll-y class="form-container">
+      <!-- Activity Name -->
+      <view class="form-group">
+        <text class="label">{{texts.activity_name}}</text>
+        <input 
+          class="input" 
+          placeholder="{{texts.enter_activity_name}}" 
+          value="{{activityName}}"
+          bindinput="onInput"
+          data-field="activityName"
+        />
+      </view>
+      
+      <!-- Venue Selection -->
+      <view class="form-group">
+        <text class="label">{{texts.venue_selection}}</text>
+        <view class="venue-grid">
+          <view 
+            class="venue-card {{selectedVenue === item.id ? 'active' : ''}}" 
+            hover-class="venue-card-hover"
+            wx:for="{{venues}}"
+            wx:key="id"
+            bindtap="selectVenue"
+            data-id="{{item.id}}"
+          >
+            <text class="venue-name">{{item.name}}</text>
+            <text class="venue-cap">{{item.capacity}}{{texts.people}}</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- Time Selection -->
+      <view class="form-group">
+        <text class="label">{{texts.time}}</text>
+        <view class="time-grid">
+          <view 
+            class="time-card {{selectedTimeSlot === item ? 'active' : ''}}"
+            wx:for="{{timeSlots}}"
+            wx:key="*this"
+            bindtap="selectTimeSlot"
+            data-slot="{{item}}"
+            hover-class="time-card-hover"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+      
+      <!-- Participants & Guest -->
+      <view class="form-row">
+        <view class="form-group half">
+          <text class="label">{{texts.participants}}</text>
+          <input 
+            class="input" 
+            type="number"
+            placeholder="0" 
+            value="{{participants}}"
+            bindinput="onInput"
+            data-field="participants"
+          />
+        </view>
+        
+        <view class="form-group half">
+          <text class="label">{{texts.guest_name}}</text>
+          <input 
+            class="input" 
+            placeholder="{{texts.enter_guest_name}}" 
+            value="{{guestName}}"
+            bindinput="onInput"
+            data-field="guestName"
+          />
+        </view>
+      </view>
+      
+      <!-- Organizer -->
+      <view class="form-group">
+        <text class="label">{{texts.organizer}}</text>
+        <input 
+          class="input" 
+          placeholder="{{texts.enter_organizer}}" 
+          value="{{organizer}}"
+          bindinput="onInput"
+          data-field="organizer"
+        />
+      </view>
+      
+      <!-- Remarks Section -->
+      <view class="form-group" wx:if="{{isInternalUser}}">
+        <text class="label">{{texts.remarks}}</text>
+        <view class="checkbox-list">
+          <view class="checkbox-item" bindtap="toggleCheckbox" data-field="needCoffee">
+            <view class="checkbox {{needCoffee ? 'checked' : ''}}"><text wx:if="{{needCoffee}}">✓</text></view>
+            <text>{{texts.need_coffee}}</text>
+          </view>
+          <view class="checkbox-item" bindtap="toggleCheckbox" data-field="needPastries">
+            <view class="checkbox {{needPastries ? 'checked' : ''}}"><text wx:if="{{needPastries}}">✓</text></view>
+            <text>{{texts.need_pastries}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Everyone sees "Other" -->
+      <view class="form-group">
+        <text class="label">{{texts.other_remarks}}</text>
+        <textarea class="textarea" placeholder="{{texts.enter_other_remarks}}" bindinput="onInput" data-field="otherRemarks" />
+      </view>
+      
+      <textarea 
+        class="textarea" 
+        placeholder="{{texts.enter_other_remarks}}" 
+        value="{{otherRemarks}}"
+        bindinput="onInput"
+        data-field="otherRemarks"
+        wx:if="{{needOther}}"
+      />
+    
+      <!-- Generate Announcement Toggle -->
+      <view class="form-group">
+        <view class="toggle-row">
+          <view>
+            <text class="label">{{texts.generate_announcement}}</text>
+            <text class="hint">{{texts.announcement_hint}}</text>
+          </view>
+          <switch 
+            checked="{{generateAnnouncement}}" 
+            bindchange="toggleAnnouncement"
+            color="#00C8A0"
+          />
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="footer">
+      <button class="cancel-btn" bindtap="closeModal">{{texts.cancel}}</button>
+      <button class="submit-btn" bindtap="submitBooking">{{texts.submit_booking}}</button>
+    </view>
+  </view>
+</view>

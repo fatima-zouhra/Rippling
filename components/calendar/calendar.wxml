@@ -1,0 +1,41 @@
+<view class="calendar-container">
+  <view class="calendar-header">
+    <text class="arrow" bindtap="prevMonth">‹</text>
+    <text class="month-year">{{currentYear}}年{{currentMonth}}月</text>
+    <text class="arrow" bindtap="nextMonth">›</text>
+  </view>
+  
+  <view class="calendar-weekdays">
+    <text class="weekday">日</text>
+    <text class="weekday">一</text>
+    <text class="weekday">二</text>
+    <text class="weekday">三</text>
+    <text class="weekday">四</text>
+    <text class="weekday">五</text>
+    <text class="weekday">六</text>
+  </view>
+  
+  <view class="calendar-days">
+    <view 
+      class="day {{item.isCurrentMonth ? '' : 'other-month'}} {{item.isToday ? 'today' : ''}} {{item.isSelected ? 'selected' : ''}} {{item.isBooked ? 'booked' : ''}}"
+      wx:for="{{days}}" 
+      wx:key="date"
+      bindtap="selectDate"
+      data-date="{{item.date}}"
+    >
+      <text>{{item.day}}</text>
+      <view class="dot" wx:if="{{item.isBooked}}"></view>
+    </view>
+  </view>
+  
+  <view class="legend">
+    <view class="legend-item">
+      <view class="dot booked"></view>
+      <text>已约</text>
+    </view>
+    <view class="legend-item">
+      <view class="dot available"></view>
+      <text>可选</text>
+    </view>
+  </view>
+</view>

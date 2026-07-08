@@ -1,0 +1,214 @@
+.container {
+  min-height: 100vh;
+  background: #F0F8F5;
+  padding: 40rpx 30rpx;
+}
+
+.login-prompt {
+  background: white;
+  border-radius: 24rpx;
+  padding: 60rpx 30rpx;
+  text-align: center;
+  margin: 40rpx 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.06);
+}
+
+.avatar-empty {
+  width: 120rpx;
+  height: 120rpx;
+  background: #F0F8F5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30rpx;
+  font-size: 50rpx;
+}
+
+.prompt-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+}
+
+.prompt-desc {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 40rpx;
+  line-height: 1.5;
+}
+
+.login-btn {
+  width: 80%;
+  background: #00C8A0;
+  color: white;
+  border-radius: 30rpx;
+  padding: 25rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  margin-bottom: 20rpx;
+}
+
+
+.role-tag {
+  display: inline-block;
+  background: #E8F8F4;
+  color: #00C8A0;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin: 10rpx 0 20rpx;
+}
+
+.switch-btn {
+  font-size: 26rpx;
+  color: #00C8A0;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.profile-section {
+  background: white;
+  border-radius: 30rpx;
+  padding: 60rpx 30rpx;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: #E8F5F0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 30rpx;
+  font-size: 60rpx;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.phone {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.menu-section {
+  background: white;
+  border-radius: 30rpx;
+  overflow: hidden;
+  margin-bottom: 30rpx;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 35rpx 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+/* Ensure switch is always interactive */
+.menu-item switch {
+  pointer-events: auto !important;
+  transform: translateZ(0); /* Force hardware acceleration */
+}
+
+/* Visual feedback when toggling */
+.menu-item switch:active {
+  opacity: 0.8;
+}
+
+.icon {
+  font-size: 36rpx;
+  margin-right: 25rpx;
+}
+
+.label {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.value {
+  font-size: 26rpx;
+  color: #999;
+  margin-right: 15rpx;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #CCC;
+}
+
+.logout-btn {
+  background: white;
+  color: #FF6B6B;
+  text-align: center;
+  padding: 30rpx;
+  border-radius: 30rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05)
+}
+
+.booking-stats-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25rpx;
+}
+
+.stats-title { 
+  font-size: 30rpx; 
+  font-weight: bold; 
+  color: #333; 
+}
+.stats-link { 
+  font-size: 26rpx; 
+  color: #00C8A0; 
+}
+
+.stats-row { 
+  display: flex; 
+  gap: 20rpx; 
+}
+.stat-box {
+  flex: 1; 
+  background: #F8F9FA; 
+  border-radius: 16rpx;
+  padding: 25rpx; text-align: center;
+}
+.stat-num { font-size: 44rpx; font-weight: bold; color: #00C8A0; display: block; }
+.stat-label { font-size: 24rpx; color: #666; margin-top: 8rpx; display: block; }
+
+/* Dark mode support for new card */
+.dark-theme .booking-stats-card { background: #1E1E1E !important; }
+.dark-theme .stats-title { color: #E0E0E0 !important; }
+.dark-theme .stat-box { background: #2A2A2A !important; }
+.dark-theme .stat-label { color: #B0B0B0 !important; }

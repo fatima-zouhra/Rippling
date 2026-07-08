@@ -1,0 +1,91 @@
+.container {
+  min-height: 100vh;
+  background: #F5F5F5;
+  padding: 20rpx;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.clear-btn {
+  font-size: 26rpx;
+  color: #00C8A0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 120rpx 30rpx;
+  color: #999;
+}
+
+.empty-state .hint {
+  display: block;
+  font-size: 24rpx;
+  margin-top: 15rpx;
+}
+
+.notify-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  gap: 20rpx;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.notify-card.unread {
+  border-left: 4rpx solid #00C8A0;
+}
+
+.notify-icon {
+  font-size: 36rpx;
+  padding-top: 5rpx;
+}
+
+.notify-content {
+  flex: 1;
+}
+
+.notify-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.notify-text {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 12rpx;
+  line-height: 1.4;
+}
+
+.notify-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.notify-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #FF4D4F;
+  border-radius: 50%;
+  position: absolute;
+  top: 25rpx;
+  right: 25rpx;
+}

@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- Step 1: WeChat Login -->
+  <view wx:if="{{!hasWeChatInfo}}" class="auth-section">
+    <view class="header">
+      <text class="title">{{texts.login_title}}</text>
+      <text class="subtitle">{{texts.login_subtitle}}</text>
+    </view>
+    <button class="wechat-btn" bindtap="getWeChatProfile">
+      <text class="icon">💚</text> {{texts.login_btn}}
+    </button>
+    <text class="tip">{{texts.login_tip}}</text>
+  </view>
+
+  <!-- Step 2: Role & Info Form -->
+  <view wx:else class="form-section">
+    <view class="user-preview">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="name">{{userInfo.nickName}}</text>
+    </view>
+
+    <text class="section-label">{{texts.select_role_label}}</text>
+    <view class="role-grid">
+      <view class="role-card {{selectedRole === 'student' ? 'active' : ''}}" bindtap="selectRole" data-role="student">
+        🎓 {{texts.role_student}}
+      </view>
+      <view class="role-card {{selectedRole === 'teacher' ? 'active' : ''}}" bindtap="selectRole" data-role="teacher">
+        👨‍ {{texts.role_teacher}}
+      </view>
+      <view class="role-card {{selectedRole === 'staff' ? 'active' : ''}}" bindtap="selectRole" data-role="staff">
+        👔 {{texts.role_staff}}
+      </view>
+      <view class="role-card {{selectedRole === 'visitor' ? 'active' : ''}}" bindtap="selectRole" data-role="visitor">
+        👤 {{texts.role_visitor}}
+      </view>
+    </view>
+
+    <!-- Dynamic Input Field -->
+    <view class="input-group" wx:if="{{selectedRole}}">
+      <text class="label">{{inputLabel}}</text>
+      <input 
+        class="input" 
+        type="{{selectedRole === 'visitor' ? 'number' : 'text'}}"
+        placeholder="{{inputPlaceholder}}"
+        bindinput="onInputChange"
+        value="{{inputValue}}"
+      />
+    </view>
+
+    <button class="submit-btn {{canSubmit ? 'enabled' : ''}}" bindtap="submitRegistration" disabled="{{!canSubmit}}">
+      {{texts.submit_registration}}
+    </button>
+  </view>
+</view>

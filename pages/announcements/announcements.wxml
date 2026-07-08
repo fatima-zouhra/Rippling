@@ -1,0 +1,39 @@
+<view class="container">
+
+  <view class="header">
+    <view class="search-bar">
+      <text class="search-icon">🔍</text>
+      <text class="search-placeholder">{{texts.search_placeholder}}</text>
+    </view>
+    
+  </view>
+
+  <view class="tabs">
+    <view class="tab" bindtap="goToBooking">{{texts.venue_booking}}</view>
+    <view class="tab active">{{texts.news_brief}}</view>
+  </view>
+
+  <view class="announcements-list">
+    <view wx:for="{{groupedAnnouncements}}" wx:key="date" class="announcement-group">
+      <view class="group-header">
+        <view class="dot"></view>
+        <text class="group-title">{{item.dateLabel}}</text>
+      </view>
+      
+      <view 
+        wx:for="{{item.announcements}}" 
+        wx:key="id" 
+        class="announcement-item"
+        bindtap="viewAnnouncement"
+        data-id="{{item.id}}"
+      >
+        <text class="announcement-title">{{item.title}}</text>
+        <text class="announcement-content">{{item.content}}</text>
+      </view>
+    </view>
+    
+    <view class="empty-state" wx:if="{{announcements.length === 0}}">
+      <text>{{texts.no_announcements}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- Tabs -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'upcoming' ? 'active' : ''}}" bindtap="switchTab" data-tab="upcoming">
+      {{texts.upcoming}} ({{upcoming.length}})
+    </view>
+    <view class="tab {{activeTab === 'history' ? 'active' : ''}}" bindtap="switchTab" data-tab="history">
+      {{texts.history}} ({{history.length}})
+    </view>
+  </view>
+
+  <!-- Empty State: Upcoming -->
+  <view wx:if="{{activeTab === 'upcoming' && upcoming.length === 0}}" class="empty-state">
+    <text class="empty-icon">📅</text>
+    <text class="empty-text">{{texts.no_upcoming}}</text>
+    <button class="empty-btn" bindtap="goToBooking">{{texts.book_now}}</button>
+  </view>
+
+  <!-- Empty State: History -->
+  <view wx:if="{{activeTab === 'history' && history.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">{{texts.no_history}}</text>
+  </view>
+
+  <!-- Upcoming Bookings List -->
+  <view wx:for="{{upcoming}}" wx:key="id" class="booking-card {{item.status}}">
+    <view class="card-header">
+      <view>
+        <text class="venue">{{item.venue}}</text>
+        <text class="activity" wx:if="{{item.activityName}}">· {{item.activityName}}</text>
+      </view>
+      <text class="status-badge {{item.status}}">
+        {{item.status === 'confirmed' ? texts.confirmed : texts.pending_review}}
+      </text>
+    </view>
+    
+    <view class="card-body">
+      <text class="info-row">📅 {{item.date}} {{item.timeSlot}}</text>
+      <text class="info-row" wx:if="{{item.participants}}">👥 {{item.participants}} {{texts.people_attending}}</text>
+      <text class="info-row" wx:if="{{item.organizer}}">🏢 {{item.organizer}}</text>
+    </view>
+    
+    <view class="card-footer" wx:if="{{activeTab === 'upcoming'}}">
+      <button class="cancel-btn" bindtap="cancelBooking" data-id="{{item.id}}">{{texts.cancel_booking}}</button>
+    </view>
+  </view>
+
+  <!-- History Bookings List -->
+  <view wx:for="{{history}}" wx:key="id" class="booking-card history">
+    <view class="card-header">
+      <view>
+        <text class="venue">{{item.venue}}</text>
+        <text class="activity" wx:if="{{item.activityName}}">· {{item.activityName}}</text>
+      </view>
+      <text class="status-badge completed">{{texts.completed}}</text>
+    </view>
+    
+    <view class="card-body">
+      <text class="info-row">📅 {{item.date}} {{item.timeSlot}}</text>
+      <text class="info-row" wx:if="{{item.participants}}">👥 {{item.participants}} {{texts.people_attending}}</text>
+    </view>
+  </view>
+</view>

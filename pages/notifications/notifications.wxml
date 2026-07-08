@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="header">
+    <text class="title">{{texts.notifications}}</text>
+    <text class="clear-btn" bindtap="clearAll" wx:if="{{notifications.length > 0}}">{{texts.clear_all}}</text>
+  </view>
+  
+  <view wx:if="{{notifications.length === 0}}" class="empty-state">
+    <text>{{texts.no_notifications}}</text>
+    <text class="hint">{{texts.notifications_hint}}</text>
+  </view>
+  
+  <view 
+    wx:for="{{notifications}}" 
+    wx:key="id" 
+    class="notify-card {{item.isRead ? '' : 'unread'}}"
+    bindtap="markAsRead"
+    data-id="{{item.id}}"
+  >
+    <view class="notify-icon">
+      <text wx:if="{{item.type === 'booking'}}">📅</text>
+      <text wx:elif="{{item.type === 'approval'}}">✅</text>
+      <text wx:else>📢</text>
+    </view>
+    <view class="notify-content">
+      <text class="notify-title">
+        <text wx:if="{{item.type === 'booking'}}">{{texts.booking_success}}</text>
+        <text wx:elif="{{item.type === 'approval'}}">{{texts.pending_approval}}</text>
+        <text wx:else>{{item.title}}</text>
+      </text>
+      
+      <text class="notify-text">
+        <text wx:if="{{item.type === 'booking'}}">
+          <text wx:if="{{item.venue}}">{{item.venue}}</text>
+          <text wx:if="{{item.timeSlot}}"> {{item.timeSlot}}</text>
+          <text wx:if="{{item.date}}"> ({{item.date}})</text>
+          <text wx:if="{{!item.venue && !item.timeSlot}}">{{item.content}}</text>
+        </text>
+        <text wx:elif="{{item.type === 'approval'}}">
+          {{texts.pending_approval_content}}
+        </text>
+        <text wx:else>{{item.content}}</text>
+      </text>
+      
+      <text class="notify-time">{{item.time}}</text>
+    </view>
+    <view class="notify-dot" wx:if="{{!item.isRead}}"></view>
+  </view>
+</view>

@@ -1,0 +1,53 @@
+/* ===== DARK MODE OVERRIDES ===== */
+/* Apply when page has class "dark" */
+page.dark view,
+page.dark text,
+page.dark input,
+page.dark textarea,
+page.dark button {
+  color: #E0E0E0 !important;
+}
+
+page.dark .container,
+page.dark .header,
+page.dark .modal-content,
+page.dark .card,
+page.dark .form-group,
+page.dark .menu-section,
+page.dark .profile-section,
+page.dark .announcement-card,
+page.dark .venue-card,
+page.dark .time-card,
+page.dark .calendar-container,
+page.dark .checkbox,
+page.dark .toggle-row {
+  background-color: #1E1E1E !important;
+  border-color: #333 !important;
+}
+
+page.dark .label,
+page.dark .subtitle,
+page.dark .hint,
+page.dark .search-placeholder,
+page.dark .value,
+page.dark .card-date,
+page.dark .card-footer {
+  color: #B0B0B0 !important;
+}
+
+page.dark input,
+page.dark textarea {
+  background-color: #2A2A2A !important;
+  color: #E0E0E0 !important;
+  border-color: #444 !important;
+}
+
+page.dark .tab:not(.active) {
+  background: #333 !important;
+  color: #CCC !important;
+}
+
+page.dark .cancel-btn {
+  background: #333 !important;
+  color: #CCC !important;
+}

@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="avatar-section" bindtap="changeAvatar">
+    <image class="avatar" src="{{currentUser.avatar || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <text class="change-avatar-text">{{texts.change_avatar}}</text>
+  </view>
+
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">{{texts.name_label}}</text>
+      <input 
+        class="input" 
+        value="{{currentUser.name}}" 
+        bindinput="onNameInput" 
+        placeholder="{{texts.enter_name}}"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">{{roleIdLabel}}</text>
+      <input 
+        class="input" 
+        value="{{currentUser.id}}" 
+        bindinput="onIdInput" 
+        placeholder="{{texts.enter_id_prefix}}{{roleIdLabel}}"
+      />
+    </view>
+
+    <view class="form-item">
+      <text class="label">{{texts.phone_label}}</text>
+      <input 
+        class="input" 
+        type="number" 
+        value="{{phone}}" 
+        bindinput="onPhoneInput" 
+        placeholder="{{texts.enter_phone}}"
+        maxlength="11"
+      />
+    </view>
+  </view>
+
+  <button class="save-btn" bindtap="saveProfile">{{texts.save_changes}}</button>
+</view>
